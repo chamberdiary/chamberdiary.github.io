@@ -33,21 +33,39 @@ jobs:
           cp index.html www/index.html
           [ -f icon.png ] && cp icon.png www/icon.png || true
           [ -f manifest.json ] && cp manifest.json www/manifest.json || true
-          npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "Chamber Diary" "com.chamberdiary.app" --web-dir www
+          cat << 'EOF' > package.json
+          {
+            "name": "chamber-diary",
+            "version": "1.0.0",
+            "private": true
+          }
+          EOF
+          npm install --no-audit --no-fund @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.chamberdiary.app",
+            "appName": "Chamber Diary",
+            "webDir": "www"
+          }
+          EOF
           npx cap add android
           npx cap copy android
 
       - name: Apply latest Chamber Diary app name and icon
         run: |
-          # App display name
           STRINGS_XML="android/app/src/main/res/values/strings.xml"
           if [ -f "$STRINGS_XML" ]; then
-            sed -i 's/<string name="app_name">.*<\/string>/<string name="app_name">Chamber Diary<\/string>/' "$STRINGS_XML"
+            node -e '
+              const fs = require("fs");
+              const p = process.argv[1];
+              let xml = fs.readFileSync(p, "utf8");
+              if (/<string name="app_name">.*?<\/string>/.test(xml)) {
+                xml = xml.replace(/<string name="app_name">.*?<\/string>/, "<string name=\"app_name\">Chamber Diary</string>");
+              }
+              fs.writeFileSync(p, xml, "utf8");
+            ' "$STRINGS_XML"
           fi
 
-          # Replace launcher icons with latest icon.png (square + round/adaptive if present)
           if [ -f icon.png ]; then
             for d in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
               mkdir -p "android/app/src/main/res/$d"
