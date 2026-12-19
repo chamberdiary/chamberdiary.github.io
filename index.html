@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#0f172a">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="कोर्ट डायरी">
-    <title>दैनिक कोर्ट डायरी | Cause List</title>
+    <meta name="apple-mobile-web-app-title" content="चैंबर डायरी">
+    <title>चैंबर डायरी | Chamber Diary</title>
     <link id="pwa-manifest" rel="manifest">
     <link id="app-icon-link" rel="icon" type="image/png">
     <link id="apple-icon-link" rel="apple-touch-icon">
@@ -681,45 +681,28 @@
             font-size: 0.9rem;
         }
 
-        /* Print / PDF Cause List Styles */
-        @media print {
-            @page { size: A4 portrait; margin: 10mm; }
-            body * { visibility: hidden; }
-            #print-causelist-area, #print-causelist-area * { visibility: visible; }
-            #print-causelist-area {
-                position: static !important;
-                width: 100% !important;
-                padding: 0 !important;
-                background: #fff !important;
-            }
+        
+        }
         }
     </style>
 </head>
 <body>
 
-    <!-- PIN Lock Screen (Zero Hints) -->
-    <div id="pin-screen">
-        <div class="pin-box">
-            <h2>⚖️ दैनिक कोर्ट डायरी</h2>
-            <p>अधिकृत एक्सेस के लिए अपना PIN दर्ज करें</p>
-            <input type="password" id="pin-field" class="pin-input" maxlength="8" placeholder="••••" inputmode="numeric">
-            <button class="pin-btn" onclick="unlockDiary()">डायरी खोलें</button>
-        </div>
-    </div>
+    
 
-    <!-- Ad-Free Native App Install Bar -->
-    <div id="install-banner">
-        <span>⚖️ <strong>कोर्ट डायरी ऐप</strong> इंस्टॉल करें (100% विज्ञापन-मुक्त)</span>
-        <button type="button" onclick="triggerAppInstall()">📲 Install App</button>
+    <div id="install-banner" style="position:fixed; bottom:0; left:0; right:0; z-index:90; box-shadow:0 -2px 10px rgba(0,0,0,0.18);">
+        <span>⚖️ <strong>चैंबर डायरी</strong> — Android ऐप (100% विज्ञापन-मुक्त)</span>
+        <button type="button" id="get-app-btn" onclick="triggerAppInstall()">📲 Get App</button>
     </div>
 
     <header>
         <div>
-            <h1>⚖️ दैनिक कोर्ट डायरी <span id="role-badge" class="role-pill">Member</span></h1>
+            <h1>⚖️ चैंबर डायरी <span class="role-pill">Direct Edit</span></h1>
             <div style="font-size:0.74rem; color:#cbd5e1;" id="header-date-label">Loading...</div>
         </div>
         <div style="display:flex; align-items:center; gap:6px;">
             <div id="sync-status" class="sync-badge">● Live</div>
+            
         </div>
     </header>
 
@@ -727,7 +710,7 @@
         <button class="tab-btn active" onclick="switchTab('daily', this)">📅 दैनिक डायरी</button>
         <button class="tab-btn" onclick="switchTab('all', this)">🔍 सभी मुकदमे (<span id="tab-total-count">65</span>)</button>
         <button class="tab-btn" onclick="switchTab('drafting', this)">✍️ लिखवाना / बकाया</button>
-        <button id="admin-tab-btn" class="tab-btn" style="display:none;" onclick="switchTab('admin', this)">🛡️ Admin Control</button>
+        
     </div>
 
     <!-- TAB 1: DAILY DIARY -->
@@ -761,7 +744,7 @@
         <div class="daily-bottom-section">
             <div class="daily-bottom-header">
                 <h4 style="font-size:0.9rem; color:var(--navy);">📝 इस दिन के विशेष / अतिरिक्त कार्य व नई एंट्री</h4>
-                <button type="button" class="btn-print-list" onclick="printDailyCauseList()">🖨️ पूरे दिन की Cause List (PDF)</button>
+                
             </div>
             <div class="log-input-row">
                 <input type="text" id="daily-extra-log-input" placeholder="जैसे: नया मुकदमा आया / विशेष कार्य हुआ...">
@@ -829,7 +812,8 @@
 
         <div style="background:white; padding:15px; border-radius:10px;">
             <h3 style="font-size:0.96rem; color:var(--navy); margin-bottom:8px;">📥 संपूर्ण डायरी बैकअप (Excel/CSV)</h3>
-            <button onclick="exportCSV()" class="btn-wa" style="width:100%;">⬇️ पूरी डायरी CSV में डाउनलोड करें</button>
+            <button onclick="exportPDFBackup()" class="btn-edit" style="width:100%; padding:10px; justify-content:center; margin-bottom:8px;">📄 पूरी डायरी PDF बैकअप / रिपोर्ट</button>
+            <button onclick="exportCSV()" class="btn-wa" style="width:100%;">⬇️ CSV (Secondary)</button>
         </div>
     </div>
 
@@ -878,6 +862,7 @@
                     <input type="text" id="f-parties" placeholder="जैसे: आदिविश्वेश्वर काशी विश्वनाथ बनाम स्टेट यूपी">
                 </div>
 
+                <!-- Separate TI Checkbox & Day Rule Selector -->
                 <div class="form-group">
                     <label>विशेष TI स्टेटस</label>
                     <label style="display:flex; align-items:center; gap:8px; background:#fef2f2; border:1px solid #fca5a5; padding:8px; border-radius:6px; cursor:pointer; color:#b91c1c;">
@@ -913,6 +898,7 @@
                     <input type="text" id="f-extra" placeholder="अन्य कोई संक्षिप्त रिमार्क">
                 </div>
 
+                <!-- Visual 5 Line x 6 Bundle Selector -->
                 <div class="form-group full">
                     <label>📁 चैंबर में फाइल लोकेशन (5 लाइन × 6 बंडल चुनें)</label>
                     <div class="rack-box">
@@ -940,6 +926,7 @@
                     </select>
                 </div>
 
+                <!-- Order Sheet Section (Admin Direct Edit; Member Sends Approval Request) -->
                 <div class="form-group full" style="background:#f8fafc; border:1px solid #cbd5e1; padding:9px; border-radius:8px;">
                     <div style="font-size:0.76rem; font-weight:700; color:var(--navy); margin-bottom:6px;">
                         📑 ऑर्डर शीट स्थिति <span id="os-lock-badge" style="color:#b91c1c; font-size:0.7rem;"></span>
@@ -977,7 +964,7 @@
         </div>
     </div>
 
-    <!-- MODAL 2: TRANSFER COURT -->
+    <!-- MODAL 2: TRANSFER COURT (Custom Court + Undo/Clear Transfer) -->
     <div id="transfer-modal" class="modal">
         <div class="modal-card" style="max-width:450px;">
             <h3>🔄 कोर्ट ट्रांसफर (Transfer Court)</h3>
@@ -1006,11 +993,14 @@
     </div>
 
     <datalist id="all-courts-datalist"></datalist>
-    <div id="print-causelist-area" style="display:none;"></div>
+
+    <!-- Hidden Printable Whole-Day Cause List PDF Area -->
+    
 
     <script>
         const DB_URL = "https://chamber-diary-e92bf-default-rtdb.asia-southeast1.firebasedatabase.app";
 
+        // Generate Custom Scales (तराजू) App Icon & Ad-Free PWA Manifest
         (function setupPWAAndCustomIcon() {
             try {
                 const canvas = document.createElement("canvas");
@@ -1018,12 +1008,16 @@
                 canvas.height = 512;
                 const ctx = canvas.getContext("2d");
 
+                // Deep Navy Rounded Background
                 ctx.fillStyle = "#0f172a";
                 ctx.fillRect(0, 0, 512, 512);
+
+                // Gold Outer Border
                 ctx.strokeStyle = "#f59e0b";
                 ctx.lineWidth = 22;
                 ctx.strokeRect(26, 26, 460, 460);
 
+                // Scales Emoji & Hindi Title
                 ctx.font = "210px serif";
                 ctx.textAlign = "center";
                 ctx.textBaseline = "middle";
@@ -1032,22 +1026,22 @@
 
                 ctx.font = "bold 56px sans-serif";
                 ctx.fillStyle = "#ffffff";
-                ctx.fillText("कोर्ट डायरी", 256, 395);
+                ctx.fillText("चैंबर डायरी", 256, 395);
 
                 const iconDataUrl = canvas.toDataURL("image/png");
                 document.getElementById("app-icon-link").href = iconDataUrl;
                 document.getElementById("apple-icon-link").href = iconDataUrl;
 
                 const manifestObj = {
-                    name: "दैनिक कोर्ट डायरी",
-                    short_name: "कोर्ट डायरी",
+                    name: "चैंबर डायरी",
+                    short_name: "चैंबर डायरी",
                     start_url: "./",
                     display: "standalone",
                     background_color: "#0f172a",
                     theme_color: "#0f172a",
                     icons: [
-                        { src: iconDataUrl, sizes: "192x192", type: "image/png" },
-                        { src: iconDataUrl, sizes: "512x512", type: "image/png" }
+                        { src: "icon.png", sizes: "192x192", type: "image/png" },
+                        { src: "icon.png", sizes: "512x512", type: "image/png" }
                     ]
                 };
                 const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
@@ -1055,7 +1049,23 @@
             } catch (e) {}
         })();
 
+        // PWA Install Prompt Handling
+        
+        (function hideGetAppInAPK() {
+            const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+            const isCapacitorOrWV = /wv|Capacitor|Android.*Version\/.*Chrome/i.test(navigator.userAgent) && !/Chrome\/[.0-9]* Mobile/i.test(navigator.userAgent);
+            if (isStandalone || isCapacitorOrWV) {
+                const b = document.getElementById("install-banner");
+                if (b) b.style.display = "none";
+            }
+        })();
+
         let deferredInstallPrompt = null;
+        window.addEventListener("DOMContentLoaded", () => {
+            const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+            const b = document.getElementById("install-banner");
+            if (b && !isStandalone) b.style.display = "flex";
+        });
         window.addEventListener("beforeinstallprompt", (e) => {
             e.preventDefault();
             deferredInstallPrompt = e;
@@ -1063,15 +1073,19 @@
         });
 
         async function triggerAppInstall() {
-            if (!deferredInstallPrompt) return;
-            deferredInstallPrompt.prompt();
-            const choice = await deferredInstallPrompt.userChoice;
-            if (choice.outcome === "accepted") {
-                document.getElementById("install-banner").style.display = "none";
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const choice = await deferredInstallPrompt.userChoice;
+                if (choice.outcome === "accepted") {
+                    document.getElementById("install-banner").style.display = "none";
+                }
+                deferredInstallPrompt = null;
+                return;
             }
-            deferredInstallPrompt = null;
+            window.open("https://github.com/dainikcourtdiary/dainikcourtdiary.github.io/releases", "_blank");
         }
 
+        // All 65 Cases
         const INITIAL_CASES = {
             "c1": { date: "2027-01-02", backDate: "16/10", court: "CJ II", caseNo: "171/18", parties: "सुल्ताना परवीन बनाम कमरुन्निसा", nextDate: "", stage: "", extra: "", isTI: false, status: "active" },
             "c2": { date: "2027-01-02", backDate: "21/10", court: "FTC JD II", caseNo: "30/19", parties: "इंद्रजीत सिंह बनाम भुवनेश्वर सिंह", nextDate: "", stage: "", extra: "", isTI: false, status: "active" },
@@ -1164,13 +1178,18 @@
         let rackWasCleared = false;
         let hasUnsyncedChanges = localStorage.getItem("chamber_dirty_v5") === "1";
 
+        // Save local snapshot immediately (Works 100% Offline!)
         function persistLocalState(markDirty = false) {
             if (markDirty) {
                 hasUnsyncedChanges = true;
                 localStorage.setItem("chamber_dirty_v5", "1");
             }
             localStorage.setItem("cached_chamber_v5", JSON.stringify({
-                casesMap, holidaysMap, approvalsMap, dailyLogsMap, customCourtsList
+                casesMap,
+                holidaysMap,
+                approvalsMap,
+                dailyLogsMap,
+                customCourtsList
             }));
         }
 
@@ -1179,8 +1198,9 @@
             localStorage.removeItem("chamber_dirty_v5");
         }
 
+        // Pure Local Date Helpers
         function parseLocalISO(iso) {
-            if (!iso || !iso.includes("-")) return new Date();
+            if (!iso || !iso.includes("-")) return new Date(2027, 0, 4);
             const [y, m, d] = iso.split("-").map(Number);
             return new Date(y, m - 1, d);
         }
@@ -1215,6 +1235,7 @@
             if (id === "f-nextdate") checkDayRuleWarning();
         }
 
+        // Fixed Bundle Location Formatter (Never shows stale location if cleared or unselected)
         function formatRackLabel(line, bundle, legacyLoc) {
             const l = Number(line) || 0;
             const b = Number(bundle) || 0;
@@ -1274,6 +1295,7 @@
             updateRackUI();
         }
 
+        // Dynamic Court List Builder (Includes all existing + custom saved courts)
         function getAllKnownCourts() {
             const set = new Set([...DEFAULT_COURTS, ...customCourtsList]);
             Object.values(casesMap).forEach(c => {
@@ -1354,26 +1376,16 @@
         })();
 
         function applyRoleUI() {
-            if (!currentRole) {
-                document.getElementById("pin-screen").style.display = "flex";
-                return;
-            }
-            document.getElementById("pin-screen").style.display = "none";
-            const badge = document.getElementById("role-badge");
+            currentRole = "admin";
+            const pinEl = document.getElementById("pin-screen");
+            if (pinEl) pinEl.style.display = "none";
             const adminBtn = document.getElementById("admin-tab-btn");
-            if (currentRole === "admin") {
-                badge.textContent = "Admin";
-                adminBtn.style.display = "block";
-            } else {
-                badge.textContent = "Member";
-                adminBtn.style.display = "none";
-            }
+            if (adminBtn) adminBtn.style.display = "none";
         }
         applyRoleUI();
 
         function unlockDiary() {
-            const pf = document.getElementById("pin-field");
-            const val = pf.value.trim();
+            const val = document.getElementById("pin-field").value.trim();
             if (val === adminPin) {
                 currentRole = "admin";
                 sessionStorage.setItem("chamber_role", "admin");
@@ -1386,9 +1398,17 @@
                 refreshAllViews();
             } else {
                 alert("गलत PIN! कृपया सही PIN दर्ज करें।");
+                const pf = document.getElementById("pin-field");
                 pf.value = "";
                 pf.focus();
             }
+        }
+
+        function lockApp() {
+            currentRole = "";
+            sessionStorage.removeItem("chamber_role");
+            document.getElementById("pin-field").value = "";
+            applyRoleUI();
         }
 
         function getMasterCases() {
@@ -1401,6 +1421,7 @@
             return Object.values(unique);
         }
 
+        // Load cached offline data immediately on boot so Offline works instantly
         function bootFromLocalCache() {
             const cached = JSON.parse(localStorage.getItem("cached_chamber_v5") || localStorage.getItem("cached_chamber_v4") || "null");
             if (cached) {
@@ -1416,14 +1437,35 @@
         }
         bootFromLocalCache();
 
+        // Push Offline Changes to Cloud when Online, or Pull Latest from Cloud
         async function pushOfflineQueueToCloud() {
             if (!hasUnsyncedChanges) return;
             try {
-                await fetch(`${DB_URL}/chamberData/cases.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(casesMap) });
-                await fetch(`${DB_URL}/chamberData/holidays.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(holidaysMap) });
-                await fetch(`${DB_URL}/chamberData/dailyLogs.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(dailyLogsMap) });
-                await fetch(`${DB_URL}/chamberData/approvals.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(approvalsMap) });
-                await fetch(`${DB_URL}/chamberData/customCourts.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(customCourtsList) });
+                await fetch(`${DB_URL}/chamberData/cases.json`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(casesMap)
+                });
+                await fetch(`${DB_URL}/chamberData/holidays.json`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(holidaysMap)
+                });
+                await fetch(`${DB_URL}/chamberData/dailyLogs.json`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(dailyLogsMap)
+                });
+                await fetch(`${DB_URL}/chamberData/approvals.json`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(approvalsMap)
+                });
+                await fetch(`${DB_URL}/chamberData/customCourts.json`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(customCourtsList)
+                });
                 clearDirtyFlag();
             } catch (e) {}
         }
@@ -1431,6 +1473,7 @@
         async function syncFromCloud(isFirst = false) {
             const statusEl = document.getElementById("sync-status");
             try {
+                // First push any offline changes saved while offline!
                 if (hasUnsyncedChanges) {
                     statusEl.textContent = "● Syncing...";
                     statusEl.className = "sync-badge pending";
@@ -1442,10 +1485,19 @@
 
                 if (!data || !data.cases) {
                     const initPayload = {
-                        memberPin: "2027", adminPin: "9927", cases: INITIAL_CASES,
-                        holidays: {}, approvals: {}, dailyLogs: {}, customCourts: []
+                        memberPin: "2027",
+                        adminPin: "9927",
+                        cases: INITIAL_CASES,
+                        holidays: {},
+                        approvals: {},
+                        dailyLogs: {},
+                        customCourts: []
                     };
-                    await fetch(`${DB_URL}/chamberData.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(initPayload) });
+                    await fetch(`${DB_URL}/chamberData.json`, {
+                        method: "PUT",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(initPayload)
+                    });
                     casesMap = { ...INITIAL_CASES };
                 } else {
                     casesMap = data.cases || {};
@@ -1458,16 +1510,32 @@
 
                     let dirty = false;
                     Object.entries(INITIAL_CASES).forEach(([k, v]) => {
-                        if (!casesMap[k]) { casesMap[k] = v; dirty = true; }
+                        if (!casesMap[k]) {
+                            casesMap[k] = v;
+                            dirty = true;
+                        }
                     });
+
                     Object.keys(casesMap).forEach(k => {
                         const rec = casesMap[k];
                         if (!rec) return;
-                        if (rec.extra && rec.extra.includes("बबलू")) { rec.extra = rec.extra.replace(/बबलू/g, "").trim(); dirty = true; }
-                        if (rec.extra && rec.extra.trim().toUpperCase() === "TI") { rec.isTI = true; rec.extra = ""; dirty = true; }
+                        if (rec.extra && rec.extra.includes("बबलू")) {
+                            rec.extra = rec.extra.replace(/बबलू/g, "").trim();
+                            dirty = true;
+                        }
+                        if (rec.extra && rec.extra.trim().toUpperCase() === "TI") {
+                            rec.isTI = true;
+                            rec.extra = "";
+                            dirty = true;
+                        }
                     });
+
                     if (dirty) {
-                        await fetch(`${DB_URL}/chamberData/cases.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(casesMap) });
+                        await fetch(`${DB_URL}/chamberData/cases.json`, {
+                            method: "PUT",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify(casesMap)
+                        });
                     }
                 }
 
@@ -1495,7 +1563,7 @@
             document.getElementById("master-count-label").textContent = `कुल सक्रिय मुकदमे: ${activeCount}`;
             document.getElementById("disposed-count-label").textContent = `निस्तारित: ${disposedCount}`;
 
-            if (currentRole === "admin") {
+            if (true) {
                 document.getElementById("admin-member-pin").value = memberPin;
                 document.getElementById("admin-master-pin").value = adminPin;
                 renderApprovals();
@@ -1518,7 +1586,7 @@
 
         function stepDate(delta) {
             const inp = document.getElementById("selected-date");
-            const cur = inp.value || toLocalISO(new Date());
+            const cur = inp.value || "2027-01-04";
             inp.value = addDaysISO(cur, delta);
             selectedCourtFilter = "ALL";
             renderUpcomingChips();
@@ -1535,6 +1603,7 @@
             const rows = [];
             Object.entries(casesMap).forEach(([id, c]) => {
                 if (id.startsWith("fwd_") || c.status === "disposed") return;
+
                 if (c.date === targetDate) {
                     rows.push({ ...c, id, displayBackDate: c.backDate || "-", displayNextDate: c.nextDate || "" });
                 } else if (c.nextDate === targetDate) {
@@ -1542,7 +1611,14 @@
                 } else if (Array.isArray(c.history)) {
                     const past = c.history.find(h => h.date === targetDate);
                     if (past) {
-                        rows.push({ ...c, id, displayBackDate: past.backDate || "-", displayNextDate: past.nextDate || "", stage: past.stage || c.stage, extra: past.extra || c.extra });
+                        rows.push({
+                            ...c,
+                            id,
+                            displayBackDate: past.backDate || "-",
+                            displayNextDate: past.nextDate || "",
+                            stage: past.stage || c.stage,
+                            extra: past.extra || c.extra
+                        });
                     }
                 }
             });
@@ -1580,7 +1656,11 @@
             persistLocalState(true);
             renderDaily();
             try {
-                await fetch(`${DB_URL}/chamberData/holidays.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(holidaysMap) });
+                await fetch(`${DB_URL}/chamberData/holidays.json`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(holidaysMap)
+                });
                 clearDirtyFlag();
             } catch (e) {}
         }
@@ -1597,18 +1677,22 @@
                 : "🚫 इस दिन कोर्ट अवकाश (Holiday) घोषित करें";
 
             let alertsHtml = "";
+
             if (currentRole === "admin" && Object.keys(approvalsMap).length > 0) {
                 alertsHtml += `<div class="alert-card alert-admin"><strong>🔔 Admin सूचना:</strong> ${Object.keys(approvalsMap).length} परमिशन रिक्वेस्ट पेंडिंग है। ऊपर <strong>Admin Control</strong> टैब देखें।</div>`;
             }
+
             const curHoliday = getAutoHolidayReason(sel);
             if (curHoliday) {
                 alertsHtml += `<div class="alert-card alert-holiday"><strong>🚫 अवकाश सूचना:</strong> आज <strong>${curHoliday}</strong> है। आज की फाइलें अगले कार्यदिवस पर अपने आप दिखाई देंगी।</div>`;
             }
+
             const tmrwISO = addDaysISO(sel, 1);
             const tmrwHoliday = getAutoHolidayReason(tmrwISO);
             if (tmrwHoliday) {
                 alertsHtml += `<div class="alert-card alert-holiday"><strong>⚠️ कल का अलर्ट:</strong> कल (${fmtDate(tmrwISO)}) को <strong>${tmrwHoliday}</strong> है।</div>`;
             }
+
             const pendingDrafts = getMasterCases().filter(([id, c]) => c.status !== "disposed" && (c.drafting || "").trim() !== "");
             if ((dObj.getDay() === 5 || tmrwHoliday) && pendingDrafts.length > 0) {
                 alertsHtml += `<div class="alert-card alert-drafting">
@@ -1617,21 +1701,26 @@
                     <div style="margin-top:6px;"><button type="button" class="c-btn btn-cwa" onclick="shareDraftingWhatsApp()">📲 पूरी ड्राफ्टिंग लिस्ट WhatsApp करें</button></div>
                 </div>`;
             }
+
             const carriedDays = getCarriedOverFromDates(sel);
             let carriedCases = [];
             carriedDays.forEach(cd => {
-                getEntriesForDate(cd.date).forEach(item => carriedCases.push({ ...item, fromHolidayDate: cd.date, fromReason: cd.reason }));
+                const list = getEntriesForDate(cd.date);
+                list.forEach(item => carriedCases.push({ ...item, fromHolidayDate: cd.date, fromReason: cd.reason }));
             });
+
             if (carriedCases.length > 0) {
                 alertsHtml += `<div class="alert-card alert-carry">
                     <strong>📌 पिछले अवकाश से कैरी-फॉरवर्ड फाइलें (${carriedCases.length} मुकदमे):</strong><br>
                     छुट्टी के कारण ये फाइलें आज पेश होंगी: ${carriedCases.map(x => `<strong>${x.parties}</strong> (${x.court} - ${x.caseNo})`).join(", ")}
                 </div>`;
             }
+
             document.getElementById("smart-alerts-area").innerHTML = alertsHtml;
 
             const todayList = getEntriesForDate(sel);
             const combined = [...carriedCases, ...todayList];
+
             const actionItems = combined.filter(c => c.isTI || c.extra || c.drafting || c.points);
             const nextScheduled = combined.filter(c => c.displayNextDate);
             document.getElementById("daily-action-panel").innerHTML = `
@@ -1651,7 +1740,10 @@
                     return `<button type="button" class="f-chip ${selectedCourtFilter === ct ? "active" : ""}" onclick="setCourtFilter('${ct}')">${ct} (${cnt})</button>`;
                 }).join("");
 
-            const filtered = selectedCourtFilter === "ALL" ? combined : combined.filter(c => (c.court || "अन्य") === selectedCourtFilter);
+            const filtered = selectedCourtFilter === "ALL"
+                ? combined
+                : combined.filter(c => (c.court || "अन्य") === selectedCourtFilter);
+
             const container = document.getElementById("daily-groups-container");
             if (filtered.length === 0) {
                 container.innerHTML = `<div class="empty-state">इस तारीख (${fmtDate(sel)}) में कोई मुकदमा दर्ज नहीं है।<br>ऊपर <strong>"+ नया केस जोड़ें"</strong> से एंट्री करें या आगामी तिथियां चुनें।</div>`;
@@ -1662,6 +1754,7 @@
                     if (!groups[ct]) groups[ct] = [];
                     groups[ct].push(c);
                 });
+
                 container.innerHTML = Object.entries(groups).map(([courtName, items]) => `
                     <div class="court-group">
                         <div class="court-group-header">
@@ -1672,10 +1765,14 @@
                     </div>
                 `).join("");
             }
+
             renderDailyLogs(sel);
         }
 
-        function setCourtFilter(ct) { selectedCourtFilter = ct; renderDaily(); }
+        function setCourtFilter(ct) {
+            selectedCourtFilter = ct;
+            renderDaily();
+        }
 
         function renderCaseCardHTML(c, num, bagDateKey) {
             let sideBadge = "";
@@ -1684,14 +1781,20 @@
             else if (c.side === "NA") sideBadge = `<span class="side-badge side-na">👁️ हाज़िर नहीं • केवल डेट पता करना</span>`;
 
             const tiBadge = c.isTI ? `<span class="ti-corner-badge">TI</span>` : "";
+
             const dayRuleBadge = c.dayRule === "sms"
                 ? `<span class="tag tag-day-sms">📌 केवल सोम/मंगल/शनि</span>`
                 : `<span class="tag tag-day-norm">📅 सामान्य दिन (बुध-गुरु-शुक्र)</span>`;
+
             const rackText = formatRackLabel(c.rackLine, c.rackBundle, c.location);
             const osBadge = c.osDate
                 ? `<span class="tag tag-os-ok">📑 Order Sheet: ${fmtDate(c.osDate)} तक कम्प्लीट ✓</span>`
                 : `<span class="tag tag-os-pend">📑 Order Sheet तारीख बाकी</span>`;
-            const lastTransfer = Array.isArray(c.transferHistory) && c.transferHistory.length > 0 ? c.transferHistory[c.transferHistory.length - 1] : null;
+
+            const lastTransfer = Array.isArray(c.transferHistory) && c.transferHistory.length > 0
+                ? c.transferHistory[c.transferHistory.length - 1]
+                : null;
+
             const bagChecked = (c.bagPacked && c.bagPacked[bagDateKey]) ? "checked" : "";
             const cleanPhone = (c.phone || "").replace(/[^0-9]/g, "");
 
@@ -1701,13 +1804,16 @@
                         <div class="case-title">${num}. ${c.parties}</div>
                         <div class="corner-badges">${tiBadge}${sideBadge}</div>
                     </div>
+
                     ${c.fromHolidayDate ? `<div style="font-size:0.75rem; color:#1d4ed8; font-weight:700; margin-bottom:4px;">↪️ अवकाश कैरी-फॉरवर्ड (${fmtDate(c.fromHolidayDate)} की फाइल)</div>` : ""}
+
                     <div class="meta-line">
                         <span><strong>केस नं.:</strong> ${c.caseNo || "-"}</span>
                         <span><strong>बैक डेट:</strong> ${c.displayBackDate || c.backDate || "-"}</span>
                         ${c.displayNextDate ? `<span style="color:#15803d;"><strong>अगली तिथि:</strong> ${fmtDate(c.displayNextDate)}</span>` : ""}
                         ${c.stage ? `<span><strong>स्टेज:</strong> ${c.stage}</span>` : ""}
                     </div>
+
                     <div>
                         ${rackText ? `<span class="tag tag-loc">📁 ${rackText}</span>` : ""}
                         ${dayRuleBadge}
@@ -1716,7 +1822,9 @@
                         ${c.extra ? `<span class="tag tag-extra">📝 ${c.extra}</span>` : ""}
                         ${c.drafting ? `<span class="tag tag-draft">✍️ लिखवाना है: ${c.drafting}</span>` : ""}
                     </div>
+
                     ${c.points ? `<div style="font-size:0.78rem; color:#334155; background:#f8fafc; padding:5px 8px; border-radius:5px; margin-top:4px;"><strong>⚖️ मुख्य बिंदु:</strong> ${c.points}</div>` : ""}
+
                     <div class="case-actions">
                         <button type="button" class="c-btn btn-edit" onclick="openEditModal('${c.id}')">📅 तारीख / अपडेट</button>
                         <button type="button" class="c-btn btn-trans" onclick="openTransferModal('${c.id}')">🔄 कोर्ट ट्रांसफर</button>
@@ -1729,6 +1837,7 @@
             `;
         }
 
+        // Daily Bottom Extra Work / Special Log (Works Offline + Auto-Sync)
         function renderDailyLogs(dateISO) {
             const list = Array.isArray(dailyLogsMap[dateISO]) ? dailyLogsMap[dateISO] : [];
             const box = document.getElementById("daily-extra-log-list");
@@ -1755,7 +1864,11 @@
             persistLocalState(true);
             renderDailyLogs(dateISO);
             try {
-                await fetch(`${DB_URL}/chamberData/dailyLogs/${dateISO}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(dailyLogsMap[dateISO]) });
+                await fetch(`${DB_URL}/chamberData/dailyLogs/${dateISO}.json`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(dailyLogsMap[dateISO])
+                });
                 clearDirtyFlag();
             } catch (e) {}
         }
@@ -1766,77 +1879,16 @@
             persistLocalState(true);
             renderDailyLogs(dateISO);
             try {
-                await fetch(`${DB_URL}/chamberData/dailyLogs/${dateISO}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(dailyLogsMap[dateISO]) });
+                await fetch(`${DB_URL}/chamberData/dailyLogs/${dateISO}.json`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(dailyLogsMap[dateISO])
+                });
                 clearDirtyFlag();
             } catch (e) {}
         }
 
-        function printDailyCauseList() {
-            const sel = document.getElementById("selected-date").value;
-            const dObj = parseLocalISO(sel);
-            const daysHi = ["रविवार", "सोमवार", "मंगलवार", "बुधवार", "गुरुवार", "शुक्रवार", "शनिवार"];
-
-            const carriedDays = getCarriedOverFromDates(sel);
-            let combined = [];
-            carriedDays.forEach(cd => {
-                getEntriesForDate(cd.date).forEach(x => combined.push({ ...x, carriedFrom: cd.date }));
-            });
-            combined = [...combined, ...getEntriesForDate(sel)];
-            combined.sort((a, b) => (a.court || "").localeCompare(b.court || ""));
-
-            const logs = Array.isArray(dailyLogsMap[sel]) ? dailyLogsMap[sel] : [];
-            const rowsHtml = combined.length > 0 ? combined.map((c, i) => `
-                <tr>
-                    <td style="border:1px solid #000; padding:7px; text-align:center;">${i + 1}</td>
-                    <td style="border:1px solid #000; padding:7px; font-weight:bold;">${c.court || "-"}</td>
-                    <td style="border:1px solid #000; padding:7px;">${c.caseNo || "-"}</td>
-                    <td style="border:1px solid #000; padding:7px;">
-                        <strong>${c.parties}</strong>
-                        ${c.isTI ? " <strong>[TI]</strong>" : ""}
-                        ${c.side === "NA" ? " <em>(केवल डेट पता करना)</em>" : ""}
-                    </td>
-                    <td style="border:1px solid #000; padding:7px;">${c.displayNextDate ? fmtDate(c.displayNextDate) : ""}</td>
-                </tr>
-            `).join("") : `<tr><td colspan="5" style="border:1px solid #000; padding:12px; text-align:center;">इस तारीख में कोई मुकदमा नहीं है।</td></tr>`;
-
-            const logsHtml = logs.length > 0 ? `
-                <div style="margin-top:12px; border:1px solid #000; padding:8px; font-size:12px;">
-                    <strong>इस दिन के विशेष / अतिरिक्त कार्य:</strong><br>
-                    ${logs.map(l => `• ${l}`).join("<br>")}
-                </div>
-            ` : "";
-
-            const area = document.getElementById("print-causelist-area");
-            area.innerHTML = `
-                <div style="font-family:sans-serif; color:#000; background:#fff; padding:8px;">
-                    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #000; padding-bottom:6px; margin-bottom:10px;">
-                        <h2 style="margin:0; font-size:17px;">⚖️ दैनिक कोर्ट पेशी लिस्ट (CAUSE LIST)</h2>
-                        <div style="font-size:13px; font-weight:bold;">दिनांक: ${fmtDate(sel)} (${daysHi[dObj.getDay()]}) | कुल: ${combined.length}</div>
-                    </div>
-                    <table style="width:100%; border-collapse:collapse; font-size:12.5px;">
-                        <thead>
-                            <tr style="background:#e2e8f0;">
-                                <th style="border:1px solid #000; padding:6px; width:6%; text-align:center;">क्र.</th>
-                                <th style="border:1px solid #000; padding:6px; width:16%; text-align:left;">कोर्ट का नाम</th>
-                                <th style="border:1px solid #000; padding:6px; width:16%; text-align:left;">केस नंबर</th>
-                                <th style="border:1px solid #000; padding:6px; width:36%; text-align:left;">पार्टी नेम (नाम बनाम)</th>
-                                <th style="border:1px solid #000; padding:6px; width:26%; text-align:left;">अगली तिथि / नोट (Next Date)</th>
-                            </tr>
-                        </thead>
-                        <tbody>${rowsHtml}</tbody>
-                    </table>
-                    ${logsHtml}
-                </div>
-            `;
-            area.style.display = "block";
-
-            const cleanup = () => {
-                area.style.display = "none";
-                window.removeEventListener("afterprint", cleanup);
-            };
-            window.addEventListener("afterprint", cleanup);
-            window.print();
-        }
+                function printDailyCauseList() {}
 
         function openTransferModal(id) {
             const c = casesMap[id];
@@ -1844,53 +1896,93 @@
             document.getElementById("trans-case-id").value = id;
             document.getElementById("trans-case-info").innerHTML = `<strong>मुकदमा:</strong> ${c.parties} (${c.caseNo})<br><strong>वर्तमान कोर्ट:</strong> ${c.court || "-"}`;
             document.getElementById("trans-new-court").value = "";
+
             const knownCourts = getAllKnownCourts();
             document.getElementById("trans-court-chips").innerHTML = knownCourts.map(ct =>
-                `<button type="button" class="court-pick-btn" onclick="pickTransferCourt('${ct.replace(/'/g, "\\'")}')">${ct}</button>`
+                `<button type="button" class="court-pick-btn" onclick="pickTransferCourt('${ct.replace(/'/g, "\'")}')">${ct}</button>`
             ).join("");
+
             const hist = Array.isArray(c.transferHistory) ? c.transferHistory : [];
             document.getElementById("trans-history-box").innerHTML = hist.length > 0
                 ? `<strong>कोर्ट ट्रांसफर रिकॉर्ड:</strong><br>` + hist.map(h => `• ${h.from} → ${h.to} (${h.on})`).join("<br>")
                 : "अभी तक कोई कोर्ट ट्रांसफर दर्ज नहीं है।";
+
             document.getElementById("trans-undo-box").style.display = hist.length > 0 ? "block" : "none";
             document.getElementById("transfer-modal").classList.add("open");
         }
 
-        function pickTransferCourt(ct) { document.getElementById("trans-new-court").value = ct; }
-        function closeTransferModal() { document.getElementById("transfer-modal").classList.remove("open"); }
+        function pickTransferCourt(ct) {
+            document.getElementById("trans-new-court").value = ct;
+        }
+
+        function closeTransferModal() {
+            document.getElementById("transfer-modal").classList.remove("open");
+        }
 
         async function confirmTransferCourt() {
             const id = document.getElementById("trans-case-id").value;
             const newCourt = document.getElementById("trans-new-court").value.trim();
             const c = casesMap[id];
-            if (!c || !newCourt) { alert("कृपया नया कोर्ट चुनें या लिखें।"); return; }
+            if (!c || !newCourt) {
+                alert("कृपया नया कोर्ट चुनें या लिखें।");
+                return;
+            }
             const oldCourt = c.court || "-";
             if (!Array.isArray(c.transferHistory)) c.transferHistory = [];
-            c.transferHistory.push({ from: oldCourt, to: newCourt, on: fmtDate(document.getElementById("selected-date").value) });
+            c.transferHistory.push({
+                from: oldCourt,
+                to: newCourt,
+                on: fmtDate(document.getElementById("selected-date").value)
+            });
             c.court = newCourt;
-            if (!DEFAULT_COURTS.includes(newCourt) && !customCourtsList.includes(newCourt)) customCourtsList.push(newCourt);
+
+            if (!DEFAULT_COURTS.includes(newCourt) && !customCourtsList.includes(newCourt)) {
+                customCourtsList.push(newCourt);
+            }
+
             persistLocalState(true);
             closeTransferModal();
             refreshAllViews();
+
             try {
-                await fetch(`${DB_URL}/chamberData/cases/${id}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(c) });
-                await fetch(`${DB_URL}/chamberData/customCourts.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(customCourtsList) });
+                await fetch(`${DB_URL}/chamberData/cases/${id}.json`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(c)
+                });
+                await fetch(`${DB_URL}/chamberData/customCourts.json`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(customCourtsList)
+                });
                 clearDirtyFlag();
             } catch (e) {}
         }
 
+        // Undo / Clear Transfer completely (Restores original court & removes transfer tag)
         async function undoCourtTransfer() {
             const id = document.getElementById("trans-case-id").value;
             const c = casesMap[id];
             if (!c || !Array.isArray(c.transferHistory) || c.transferHistory.length === 0) return;
+
             const last = c.transferHistory.pop();
-            if (last && last.from && last.from !== "-") c.court = last.from;
-            if (c.transferHistory.length === 0) delete c.transferHistory;
+            if (last && last.from && last.from !== "-") {
+                c.court = last.from;
+            }
+            if (c.transferHistory.length === 0) {
+                delete c.transferHistory;
+            }
+
             persistLocalState(true);
             closeTransferModal();
             refreshAllViews();
+
             try {
-                await fetch(`${DB_URL}/chamberData/cases/${id}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(c) });
+                await fetch(`${DB_URL}/chamberData/cases/${id}.json`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(c)
+                });
                 clearDirtyFlag();
             } catch (e) {}
         }
@@ -1901,7 +1993,11 @@
             casesMap[id].bagPacked[dateKey] = isChecked;
             persistLocalState(true);
             try {
-                await fetch(`${DB_URL}/chamberData/cases/${id}/bagPacked.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(casesMap[id].bagPacked) });
+                await fetch(`${DB_URL}/chamberData/cases/${id}/bagPacked.json`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(casesMap[id].bagPacked)
+                });
                 clearDirtyFlag();
             } catch (e) {}
         }
@@ -1916,9 +2012,11 @@
         function renderAllCases() {
             const q = (document.getElementById("search-box").value || "").toLowerCase().trim();
             const master = getMasterCases();
+
             const filtered = master.filter(([id, c]) => {
-                if (masterFilter === "disposed") { if (c.status !== "disposed") return false; }
-                else {
+                if (masterFilter === "disposed") {
+                    if (c.status !== "disposed") return false;
+                } else {
                     if (c.status === "disposed") return false;
                     if (masterFilter === "ti" && !c.isTI) return false;
                     if (masterFilter === "not_appearing" && c.side !== "NA") return false;
@@ -1927,23 +2025,43 @@
                 }
                 if (!q) return true;
                 const rackStr = formatRackLabel(c.rackLine, c.rackBundle, c.location).toLowerCase();
-                return (c.parties || "").toLowerCase().includes(q) || (c.caseNo || "").toLowerCase().includes(q) || (c.court || "").toLowerCase().includes(q) || rackStr.includes(q);
-            }).sort((a, b) => (a[1].nextDate || a[1].date || "").localeCompare(b[1].nextDate || b[1].date || ""));
+                return (c.parties || "").toLowerCase().includes(q) ||
+                       (c.caseNo || "").toLowerCase().includes(q) ||
+                       (c.court || "").toLowerCase().includes(q) ||
+                       rackStr.includes(q);
+            }).sort((a, b) => {
+                const da = a[1].nextDate || a[1].date || "";
+                const db = b[1].nextDate || b[1].date || "";
+                return da.localeCompare(db);
+            });
 
             const container = document.getElementById("all-cases-container");
-            if (filtered.length === 0) { container.innerHTML = `<div class="empty-state">इस फ़िल्टर में कोई मुकदमा नहीं मिला।</div>`; return; }
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="empty-state">इस फ़िल्टर में कोई मुकदमा नहीं मिला।</div>`;
+                return;
+            }
+
             container.innerHTML = `<div class="court-group">` + filtered.map(([id, c], idx) => {
                 const latestDate = c.nextDate ? c.nextDate : c.date;
                 const latestBack = c.nextDate ? shortDate(c.date) : (c.backDate || "-");
-                const cardObj = { ...c, id, displayBackDate: latestBack, displayNextDate: latestDate };
-                return `<div style="background:#f8fafc; padding:4px 12px; font-size:0.74rem; font-weight:700; color:#475569; border-bottom:1px solid #e2e8f0;">🏛️ ${c.court || "-"} | ताज़ा तारीख: ${fmtDate(latestDate)}</div>` + renderCaseCardHTML(cardObj, idx + 1, "");
+                const cardObj = {
+                    ...c,
+                    id,
+                    displayBackDate: latestBack,
+                    displayNextDate: latestDate
+                };
+                return `<div style="background:#f8fafc; padding:4px 12px; font-size:0.74rem; font-weight:700; color:#475569; border-bottom:1px solid #e2e8f0;">🏛️ ${c.court || "-"} | ताज़ा तारीख: ${fmtDate(latestDate)}</div>` +
+                       renderCaseCardHTML(cardObj, idx + 1, "");
             }).join("") + `</div>`;
         }
 
         function renderDraftingTab() {
             const list = getMasterCases().filter(([id, c]) => c.status !== "disposed" && (c.drafting || "").trim() !== "");
             const container = document.getElementById("drafting-list-container");
-            if (list.length === 0) { container.innerHTML = `<div class="empty-state">अभी कोई लिखवाने/ड्राफ्टिंग का काम बकाया नहीं है।</div>`; return; }
+            if (list.length === 0) {
+                container.innerHTML = `<div class="empty-state">अभी कोई लिखवाने/ड्राफ्टिंग का काम बकाया नहीं है।</div>`;
+                return;
+            }
             container.innerHTML = `<div class="court-group">` + list.map(([id, c], i) => {
                 const rackText = formatRackLabel(c.rackLine, c.rackBundle, c.location) || "सेट नहीं";
                 const osText = c.osDate ? `${fmtDate(c.osDate)} तक कम्प्लीट ✓` : "बाकी";
@@ -1970,28 +2088,50 @@
             casesMap[id].drafting = "";
             persistLocalState(true);
             refreshAllViews();
-            try { await fetch(`${DB_URL}/chamberData/cases/${id}/drafting.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify("") }); clearDirtyFlag(); } catch (e) {}
+            try {
+                await fetch(`${DB_URL}/chamberData/cases/${id}/drafting.json`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify("")
+                });
+                clearDirtyFlag();
+            } catch (e) {}
         }
 
         function openAddModal() {
             document.getElementById("modal-title").textContent = "+ नया मुकदमा जोड़ें";
             document.getElementById("edit-id").value = "";
             document.getElementById("f-date").value = document.getElementById("selected-date").value;
-            ["f-backdate","f-court","f-caseno","f-parties","f-nextdate","f-stage","f-extra","f-phone","f-osdate","f-osnote","f-drafting","f-points"].forEach(id => document.getElementById(id).value = "");
+            document.getElementById("f-backdate").value = "";
+            document.getElementById("f-court").value = "";
+            document.getElementById("f-caseno").value = "";
             document.getElementById("f-side").value = "";
+            document.getElementById("f-parties").value = "";
             document.getElementById("f-parties").disabled = false;
             document.getElementById("f-caseno").disabled = false;
             document.getElementById("lock-name-hint").textContent = "";
             document.getElementById("f-ti").checked = false;
             document.getElementById("f-dayrule").value = "normal";
+            document.getElementById("f-nextdate").value = "";
             document.getElementById("dayrule-warning").style.display = "none";
+            document.getElementById("f-stage").value = "";
+            document.getElementById("f-extra").value = "";
+
             clearRackSelection();
+
+            document.getElementById("f-phone").value = "";
             document.getElementById("f-status").value = "active";
-            const isAdmin = currentRole === "admin";
+
+            const isAdmin = true;
+            document.getElementById("f-osdate").value = "";
+            document.getElementById("f-osnote").value = "";
             document.getElementById("f-osdate").disabled = !isAdmin;
             document.getElementById("f-osnote").disabled = !isAdmin;
             document.getElementById("f-osdate-clear").style.display = isAdmin ? "inline-block" : "none";
             document.getElementById("os-lock-badge").textContent = isAdmin ? "(Admin कंट्रोल)" : "(केवल देखने के लिए — बदलाव हेतु Admin अनुमति आवश्यक)";
+
+            document.getElementById("f-drafting").value = "";
+            document.getElementById("f-points").value = "";
             document.getElementById("case-modal").classList.add("open");
         }
 
@@ -2006,123 +2146,225 @@
             document.getElementById("f-caseno").value = c.caseNo || "";
             document.getElementById("f-side").value = c.side || "";
             document.getElementById("f-parties").value = c.parties || "";
-            const isAdmin = currentRole === "admin";
+
+            const isAdmin = true;
             document.getElementById("f-parties").disabled = !isAdmin;
             document.getElementById("f-caseno").disabled = !isAdmin;
             document.getElementById("lock-name-hint").textContent = !isAdmin ? "(सुरक्षित - केवल Admin बदल सकते हैं)" : "";
+
             document.getElementById("f-ti").checked = !!c.isTI;
             document.getElementById("f-dayrule").value = c.dayRule || "normal";
             document.getElementById("f-nextdate").value = c.nextDate || "";
             checkDayRuleWarning();
+
             document.getElementById("f-stage").value = c.stage || "";
             document.getElementById("f-extra").value = c.extra || "";
+
             rackWasCleared = false;
             tempRackLine = Number(c.rackLine) || 0;
             tempRackBundle = Number(c.rackBundle) || 0;
             updateRackUI();
+
             document.getElementById("f-phone").value = c.phone || "";
             document.getElementById("f-status").value = c.status || "active";
+
             document.getElementById("f-osdate").value = c.osDate || "";
             document.getElementById("f-osnote").value = c.osNote || "";
             document.getElementById("f-osdate").disabled = false;
             document.getElementById("f-osnote").disabled = false;
             document.getElementById("f-osdate-clear").style.display = "inline-block";
-            document.getElementById("os-lock-badge").textContent = isAdmin ? "(Admin डायरेक्ट एडिट)" : "(Member बदलाव करने पर Admin को Approval रिक्वेस्ट जाएगी)";
+            document.getElementById("os-lock-badge").textContent = isAdmin
+                ? "(Admin डायरेक्ट एडिट)"
+                : "(Member बदलाव करने पर Admin को Approval रिक्वेस्ट जाएगी)";
+
             document.getElementById("f-drafting").value = c.drafting || "";
             document.getElementById("f-points").value = c.points || "";
             document.getElementById("case-modal").classList.add("open");
         }
 
-        function closeModal() { document.getElementById("case-modal").classList.remove("open"); }
+        function closeModal() {
+            document.getElementById("case-modal").classList.remove("open");
+        }
 
         async function saveCase() {
             const existingId = document.getElementById("edit-id").value;
             const id = existingId || ("c_" + Date.now());
             const curDate = document.getElementById("f-date").value;
             const nextDate = document.getElementById("f-nextdate").value;
+
             const oldRec = existingId ? (casesMap[existingId] || {}) : {};
             let history = Array.isArray(oldRec.history) ? [...oldRec.history] : [];
+
             if (oldRec.nextDate && nextDate && oldRec.nextDate !== nextDate) {
-                history.push({ date: oldRec.date, backDate: oldRec.backDate, nextDate: oldRec.nextDate, stage: oldRec.stage, extra: oldRec.extra });
+                history.push({
+                    date: oldRec.date,
+                    backDate: oldRec.backDate,
+                    nextDate: oldRec.nextDate,
+                    stage: oldRec.stage,
+                    extra: oldRec.extra
+                });
             }
-            const isAdmin = currentRole === "admin";
+
+            const isAdmin = true;
             const partiesVal = (existingId && !isAdmin) ? oldRec.parties : document.getElementById("f-parties").value.trim();
             const caseNoVal = (existingId && !isAdmin) ? oldRec.caseNo : document.getElementById("f-caseno").value.trim();
             const courtVal = document.getElementById("f-court").value.trim();
-            if (!partiesVal) { alert("कृपया नाम बनाम (Party Name) ज़रूर भरें।"); return; }
-            if (courtVal && !DEFAULT_COURTS.includes(courtVal) && !customCourtsList.includes(courtVal)) customCourtsList.push(courtVal);
 
+            if (!partiesVal) {
+                alert("कृपया नाम बनाम (Party Name) ज़रूर भरें।");
+                return;
+            }
+
+            if (courtVal && !DEFAULT_COURTS.includes(courtVal) && !customCourtsList.includes(courtVal)) {
+                customCourtsList.push(courtVal);
+            }
+
+            // Order Sheet Permission Check
             const newOsDate = document.getElementById("f-osdate").value;
             const newOsNote = document.getElementById("f-osnote").value.trim();
             let finalOsDate = oldRec.osDate || "";
             let finalOsNote = oldRec.osNote || "";
-            if (isAdmin) { finalOsDate = newOsDate; finalOsNote = newOsNote; }
-            else if (newOsDate !== (oldRec.osDate || "") || newOsNote !== (oldRec.osNote || "")) {
+
+            if (isAdmin) {
+                finalOsDate = newOsDate;
+                finalOsNote = newOsNote;
+            } else if (newOsDate !== (oldRec.osDate || "") || newOsNote !== (oldRec.osNote || "")) {
                 const reqId = "req_os_" + Date.now();
-                approvalsMap[reqId] = { type: "ordersheet", caseId: id, parties: partiesVal, caseNo: caseNoVal, court: courtVal, oldOsDate: oldRec.osDate || "बाकी", newOsDate: newOsDate || "बाकी", newOsNote, time: new Date().toLocaleString("hi-IN") };
-                alert("Order Sheet में बदलाव के लिए Admin को परमिशन रिक्वेस्ट भेज दी गई है।");
+                approvalsMap[reqId] = {
+                    type: "ordersheet",
+                    caseId: id,
+                    parties: partiesVal,
+                    caseNo: caseNoVal,
+                    court: courtVal,
+                    oldOsDate: oldRec.osDate || "बाकी",
+                    newOsDate: newOsDate || "बाकी",
+                    newOsNote: newOsNote,
+                    time: new Date().toLocaleString("hi-IN")
+                };
+                alert("Order Sheet में बदलाव के लिए Admin को परमिशन रिक्वेस्ट भेज दी गई है। उनके Accept करने के बाद यह अपडेट होगा।");
             }
 
-            let finalLine = 0, finalBundle = 0, finalLocStr = "";
+            // Strict Bundle Location Fix: If cleared or not selected, strictly empty!
+            let finalLine = 0;
+            let finalBundle = 0;
+            let finalLocStr = "";
             if (!rackWasCleared && tempRackLine >= 1 && tempRackBundle >= 1) {
-                finalLine = tempRackLine; finalBundle = tempRackBundle; finalLocStr = formatRackLabel(finalLine, finalBundle, "");
+                finalLine = tempRackLine;
+                finalBundle = tempRackBundle;
+                finalLocStr = formatRackLabel(finalLine, finalBundle, "");
             }
 
             casesMap[id] = {
-                ...oldRec, date: curDate, backDate: document.getElementById("f-backdate").value.trim(), court: courtVal, caseNo: caseNoVal,
-                side: document.getElementById("f-side").value, parties: partiesVal, isTI: document.getElementById("f-ti").checked,
-                dayRule: document.getElementById("f-dayrule").value, nextDate, stage: document.getElementById("f-stage").value.trim(),
-                extra: document.getElementById("f-extra").value.trim(), rackLine: finalLine, rackBundle: finalBundle, location: finalLocStr,
-                phone: document.getElementById("f-phone").value.trim(), status: document.getElementById("f-status").value,
-                osDate: finalOsDate, osNote: finalOsNote, drafting: document.getElementById("f-drafting").value.trim(),
-                points: document.getElementById("f-points").value.trim(), history
+                ...oldRec,
+                date: curDate,
+                backDate: document.getElementById("f-backdate").value.trim(),
+                court: courtVal,
+                caseNo: caseNoVal,
+                side: document.getElementById("f-side").value,
+                parties: partiesVal,
+                isTI: document.getElementById("f-ti").checked,
+                dayRule: document.getElementById("f-dayrule").value,
+                nextDate: nextDate,
+                stage: document.getElementById("f-stage").value.trim(),
+                extra: document.getElementById("f-extra").value.trim(),
+                rackLine: finalLine,
+                rackBundle: finalBundle,
+                location: finalLocStr,
+                phone: document.getElementById("f-phone").value.trim(),
+                status: document.getElementById("f-status").value,
+                osDate: finalOsDate,
+                osNote: finalOsNote,
+                drafting: document.getElementById("f-drafting").value.trim(),
+                points: document.getElementById("f-points").value.trim(),
+                history: history
             };
 
             persistLocalState(true);
             closeModal();
             refreshAllViews();
+
             try {
-                await fetch(`${DB_URL}/chamberData/cases.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(casesMap) });
-                await fetch(`${DB_URL}/chamberData/approvals.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(approvalsMap) });
-                await fetch(`${DB_URL}/chamberData/customCourts.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(customCourtsList) });
+                await fetch(`${DB_URL}/chamberData/cases.json`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(casesMap)
+                });
+                await fetch(`${DB_URL}/chamberData/approvals.json`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(approvalsMap)
+                });
+                await fetch(`${DB_URL}/chamberData/customCourts.json`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(customCourtsList)
+                });
                 clearDirtyFlag();
             } catch (e) {}
         }
 
+        // Anti-Delete Lock
         async function requestOrDeleteCase(id) {
             const c = casesMap[id];
             if (!c) return;
-            if (currentRole === "admin") {
+
+            if (true) {
                 if (!confirm(`Admin: क्या आप वाकई "${c.parties}" को डायरी से स्थायी रूप से हटाना चाहते हैं?`)) return;
                 delete casesMap[id];
                 persistLocalState(true);
                 refreshAllViews();
-                try { await fetch(`${DB_URL}/chamberData/cases/${id}.json`, { method: "DELETE" }); clearDirtyFlag(); } catch (e) {}
+                try {
+                    await fetch(`${DB_URL}/chamberData/cases/${id}.json`, { method: "DELETE" });
+                    clearDirtyFlag();
+                } catch (e) {}
             } else {
-                const reason = prompt(`"${c.parties}" को हटाने के लिए Admin की अनुमति आवश्यक है।\nहटाने का कारण लिखें:`);
+                const reason = prompt(`"${c.parties}" को हटाने के लिए Admin की अनुमति आवश्यक है।
+हटाने का कारण लिखें:`);
                 if (!reason) return;
                 const reqId = "req_del_" + Date.now();
-                approvalsMap[reqId] = { type: "delete", caseId: id, parties: c.parties, caseNo: c.caseNo, court: c.court, reason, time: new Date().toLocaleString("hi-IN") };
+                approvalsMap[reqId] = {
+                    type: "delete",
+                    caseId: id,
+                    parties: c.parties,
+                    caseNo: c.caseNo,
+                    court: c.court,
+                    reason: reason,
+                    time: new Date().toLocaleString("hi-IN")
+                };
                 persistLocalState(true);
-                try { await fetch(`${DB_URL}/chamberData/approvals/${reqId}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(approvalsMap[reqId]) }); clearDirtyFlag(); } catch (e) {}
-                alert("आपकी रिक्वेस्ट Admin को भेज दी गई है।");
+                try {
+                    await fetch(`${DB_URL}/chamberData/approvals/${reqId}.json`, {
+                        method: "PUT",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(approvalsMap[reqId])
+                    });
+                    clearDirtyFlag();
+                } catch (e) {}
+                alert("आपकी रिक्वेस्ट Admin को भेज दी गई है। जब तक Admin अनुमति नहीं देंगे, रिकॉर्ड सुरक्षित रहेगा।");
             }
         }
 
         function renderApprovals() {
             const entries = Object.entries(approvalsMap);
             const box = document.getElementById("approval-list-container");
-            if (entries.length === 0) { box.innerHTML = "कोई पेंडिंग परमिशन रिक्वेस्ट नहीं है।"; return; }
+            if (entries.length === 0) {
+                box.innerHTML = "कोई पेंडिंग परमिशन रिक्वेस्ट नहीं है।";
+                return;
+            }
             box.innerHTML = entries.map(([reqId, r]) => {
                 const isOS = r.type === "ordersheet";
-                return `<div style="border-bottom:1px solid #e2e8f0; padding:8px 0;">
-                    <div><strong>${isOS ? "📑 Order Sheet बदलाव रिक्वेस्ट:" : "🗑️ केस हटाने की रिक्वेस्ट:"}</strong> ${r.parties} (${r.court} - ${r.caseNo})</div>
-                    <div>${isOS ? `पुराना: ${fmtDate(r.oldOsDate) || r.oldOsDate} → नया: <strong>${fmtDate(r.newOsDate) || r.newOsDate}</strong>` : `कारण: ${r.reason}`}</div>
-                    <div style="margin-top:6px; display:flex; gap:8px;">
-                        <button type="button" class="c-btn btn-call" onclick="approveRequest('${reqId}')">✅ Accept</button>
-                        <button type="button" class="c-btn btn-del" onclick="rejectRequest('${reqId}')">❌ Reject</button>
+                return `
+                    <div style="border-bottom:1px solid #e2e8f0; padding:8px 0;">
+                        <div><strong>${isOS ? "📑 Order Sheet बदलाव रिक्वेस्ट:" : "🗑️ केस हटाने की रिक्वेस्ट:"}</strong> ${r.parties} (${r.court} - ${r.caseNo})</div>
+                        <div>${isOS
+                            ? `पुराना: ${fmtDate(r.oldOsDate) || r.oldOsDate} → नया: <strong>${fmtDate(r.newOsDate) || r.newOsDate}</strong> ${r.newOsNote ? "(" + r.newOsNote + ")" : ""}`
+                            : `कारण: ${r.reason}`} <span style="font-size:0.72rem; color:#64748b;">(${r.time})</span></div>
+                        <div style="margin-top:6px; display:flex; gap:8px;">
+                            <button type="button" class="c-btn btn-call" onclick="approveRequest('${reqId}')">✅ Accept</button>
+                            <button type="button" class="c-btn btn-del" onclick="rejectRequest('${reqId}')">❌ Reject</button>
+                        </div>
                     </div>
-                </div>`;
+                `;
             }).join("");
         }
 
@@ -2130,14 +2372,26 @@
             const r = approvalsMap[reqId];
             if (!r) return;
             if (r.type === "ordersheet") {
-                if (casesMap[r.caseId]) { casesMap[r.caseId].osDate = r.newOsDate === "बाकी" ? "" : r.newOsDate; casesMap[r.caseId].osNote = r.newOsNote || ""; }
-            } else { delete casesMap[r.caseId]; }
+                if (casesMap[r.caseId]) {
+                    casesMap[r.caseId].osDate = r.newOsDate === "बाकी" ? "" : r.newOsDate;
+                    casesMap[r.caseId].osNote = r.newOsNote || "";
+                }
+            } else {
+                delete casesMap[r.caseId];
+            }
             delete approvalsMap[reqId];
             persistLocalState(true);
             refreshAllViews();
             try {
-                if (r.type === "ordersheet" && casesMap[r.caseId]) await fetch(`${DB_URL}/chamberData/cases/${r.caseId}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(casesMap[r.caseId]) });
-                else await fetch(`${DB_URL}/chamberData/cases/${r.caseId}.json`, { method: "DELETE" });
+                if (r.type === "ordersheet" && casesMap[r.caseId]) {
+                    await fetch(`${DB_URL}/chamberData/cases/${r.caseId}.json`, {
+                        method: "PUT",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(casesMap[r.caseId])
+                    });
+                } else {
+                    await fetch(`${DB_URL}/chamberData/cases/${r.caseId}.json`, { method: "DELETE" });
+                }
                 await fetch(`${DB_URL}/chamberData/approvals/${reqId}.json`, { method: "DELETE" });
                 clearDirtyFlag();
             } catch (e) {}
@@ -2147,31 +2401,70 @@
             delete approvalsMap[reqId];
             persistLocalState(true);
             refreshAllViews();
-            try { await fetch(`${DB_URL}/chamberData/approvals/${reqId}.json`, { method: "DELETE" }); clearDirtyFlag(); } catch (e) {}
+            try {
+                await fetch(`${DB_URL}/chamberData/approvals/${reqId}.json`, { method: "DELETE" });
+                clearDirtyFlag();
+            } catch (e) {}
         }
 
+        // Court-Wise Neutral WhatsApp Share
         function shareDayWhatsApp() {
             const sel = document.getElementById("selected-date").value;
             const carriedDays = getCarriedOverFromDates(sel);
             let combined = [];
-            carriedDays.forEach(cd => getEntriesForDate(cd.date).forEach(x => combined.push({ ...x, carriedFrom: cd.date })));
+            carriedDays.forEach(cd => {
+                getEntriesForDate(cd.date).forEach(x => combined.push({ ...x, carriedFrom: cd.date }));
+            });
             combined = [...combined, ...getEntriesForDate(sel)];
-            if (combined.length === 0) { alert("इस तारीख में भेजने के लिए कोई केस नहीं है।"); return; }
+
+            if (combined.length === 0) {
+                alert("इस तारीख में भेजने के लिए कोई केस नहीं है।");
+                return;
+            }
+
             const groups = {};
-            combined.forEach(c => { const ct = c.court || "अन्य कोर्ट"; if (!groups[ct]) groups[ct] = []; groups[ct].push(c); });
-            let msg = `⚖️ *दैनिक कोर्ट डायरी (${fmtDate(sel)})*\nकुल मुकदमे: ${combined.length}\n━━━━━━━━━━━━━━━━━━━━\n\n`;
+            combined.forEach(c => {
+                const ct = c.court || "अन्य कोर्ट";
+                if (!groups[ct]) groups[ct] = [];
+                groups[ct].push(c);
+            });
+
+            let msg = `⚖️ *चैंबर डायरी (${fmtDate(sel)})*
+`;
+            msg += `कुल मुकदमे: ${combined.length}
+`;
+            msg += `━━━━━━━━━━━━━━━━━━━━
+
+`;
+
             Object.entries(groups).forEach(([courtName, items]) => {
-                msg += `🏛️ *कोर्ट: ${courtName}* (${items.length} मुकदमे)\n────────────────────\n`;
+                msg += `🏛️ *कोर्ट: ${courtName}* (${items.length} मुकदमे)
+`;
+                msg += `────────────────────
+`;
                 items.forEach((c, i) => {
                     const sideTxt = c.side === "P" ? " [वादी]" : (c.side === "D" ? " [प्रतिवादी]" : (c.side === "NA" ? " [हाज़िर नहीं - केवल डेट]" : ""));
                     const tiTxt = c.isTI ? " *[TI]*" : "";
                     const rackTxt = formatRackLabel(c.rackLine, c.rackBundle, c.location);
-                    msg += `*${i + 1}. ${c.parties}*${tiTxt}${sideTxt}\n   • केस नं.: ${c.caseNo || "-"} | बैक डेट: ${c.displayBackDate || c.backDate || "-"}\n`;
-                    if (rackTxt) msg += `   • 📁 फाइल लोकेशन: ${rackTxt}\n`;
-                    if (c.displayNextDate) msg += `   • अगली तिथि: *${fmtDate(c.displayNextDate)}*\n`;
-                    msg += `\n`;
+                    msg += `*${i + 1}. ${c.parties}*${tiTxt}${sideTxt}
+`;
+                    msg += `   • केस नं.: ${c.caseNo || "-"} | बैक डेट: ${c.displayBackDate || c.backDate || "-"}
+`;
+                    if (c.carriedFrom) msg += `   • अवकाश कैरी-फॉरवर्ड: ${fmtDate(c.carriedFrom)}
+`;
+                    if (rackTxt) msg += `   • 📁 फाइल लोकेशन: ${rackTxt}
+`;
+                    if (c.stage) msg += `   • स्टेज: ${c.stage}
+`;
+                    if (c.extra) msg += `   • रिमार्क: ${c.extra}
+`;
+                    if (c.displayNextDate) msg += `   • अगली तिथि: *${fmtDate(c.displayNextDate)}*
+`;
+                    msg += `
+`;
                 });
             });
+
             window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
         }
 
@@ -2180,19 +2473,51 @@
             if (!c || !c.phone) return;
             let num = c.phone.replace(/[^0-9]/g, "");
             if (num.length === 10) num = "91" + num;
+
             const activeDate = c.nextDate ? fmtDate(c.nextDate) : fmtDate(c.date);
-            const msg = `⚖️ *मुकदमा तिथि सूचना*\n\n• *मुकदमा:* ${c.parties}\n• *कोर्ट:* ${c.court || "-"}\n• *केस नं.:* ${c.caseNo || "-"}\n• *अगली निर्धारित तिथि:* *${activeDate}*`;
+            let msg = `⚖️ *मुकदमा तिथि सूचना*
+
+`;
+            msg += `• *मुकदमा:* ${c.parties}
+`;
+            msg += `• *कोर्ट:* ${c.court || "-"}
+`;
+            msg += `• *केस नं.:* ${c.caseNo || "-"}
+`;
+            msg += `• *अगली निर्धारित तिथि:* *${activeDate}*
+`;
+            if (c.stage) msg += `• *कार्यवाही / स्टेज:* ${c.stage}
+`;
+
             window.open(`https://wa.me/${num}?text=` + encodeURIComponent(msg), "_blank");
         }
 
         function shareDraftingWhatsApp() {
             const list = getMasterCases().filter(([id, c]) => c.status !== "disposed" && (c.drafting || "").trim() !== "");
-            if (list.length === 0) { alert("कोई बकाया ड्राफ्टिंग कार्य नहीं है।"); return; }
-            let msg = `✍️ *ड्राफ्टिंग / लिखवाने वाले बकाया काम (${list.length})*\n━━━━━━━━━━━━━━━━━━━━\n\n`;
+            if (list.length === 0) {
+                alert("कोई बकाया ड्राफ्टिंग कार्य नहीं है।");
+                return;
+            }
+            let msg = `✍️ *ड्राफ्टिंग / लिखवाने वाले बकाया काम (${list.length})*
+━━━━━━━━━━━━━━━━━━━━
+
+`;
             list.forEach(([id, c], i) => {
                 const rackTxt = formatRackLabel(c.rackLine, c.rackBundle, c.location) || "सेट नहीं";
                 const osTxt = c.osDate ? `${fmtDate(c.osDate)} तक कम्प्लीट ✓` : "बाकी";
-                msg += `*${i + 1}. ${c.parties}*\n   • कोर्ट: ${c.court} | केस नं.: ${c.caseNo}\n   • लिखवाना है: *${c.drafting}*\n   • 📁 फाइल लोकेशन: ${rackTxt}\n   • 📑 Order Sheet: ${osTxt}\n\n`;
+                msg += `*${i + 1}. ${c.parties}*
+`;
+                msg += `   • कोर्ट: ${c.court} | केस नं.: ${c.caseNo}
+`;
+                msg += `   • लिखवाना है: *${c.drafting}*
+`;
+                msg += `   • 📁 फाइल लोकेशन: ${rackTxt}
+`;
+                msg += `   • 📑 Order Sheet: ${osTxt}
+`;
+                msg += `   • आगामी तिथि: ${fmtDate(c.nextDate || c.date)}
+
+`;
             });
             window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
         }
@@ -2201,11 +2526,41 @@
             if (currentRole !== "admin") return;
             const mp = document.getElementById("admin-member-pin").value.trim();
             const ap = document.getElementById("admin-master-pin").value.trim();
-            if (mp.length < 4 || ap.length < 4) { alert("दोनों PIN कम से कम 4 अंकों के होने चाहिए।"); return; }
-            memberPin = mp; adminPin = ap;
+            if (mp.length < 4 || ap.length < 4) {
+                alert("दोनों PIN कम से कम 4 अंकों के होने चाहिए।");
+                return;
+            }
+            memberPin = mp;
+            adminPin = ap;
             await fetch(`${DB_URL}/chamberData/memberPin.json`, { method: "PUT", body: JSON.stringify(mp) });
             await fetch(`${DB_URL}/chamberData/adminPin.json`, { method: "PUT", body: JSON.stringify(ap) });
             alert("दोनों PIN सफलतापूर्वक अपडेट हो गए हैं!");
+        }
+
+        
+        function exportPDFBackup() {
+            const master = getMasterCases();
+            const rows = master.map(([id, c], i) => `
+                <tr>
+                    <td style="border:1px solid #333;padding:6px;text-align:center;">${i + 1}</td>
+                    <td style="border:1px solid #333;padding:6px;">${c.court || "-"}</td>
+                    <td style="border:1px solid #333;padding:6px;">${c.caseNo || "-"}</td>
+                    <td style="border:1px solid #333;padding:6px;">${c.parties || "-"}</td>
+                    <td style="border:1px solid #333;padding:6px;">${fmtDate(c.nextDate || c.date) || "-"}</td>
+                    <td style="border:1px solid #333;padding:6px;">${formatRackLabel(c.rackLine, c.rackBundle, c.location) || "-"}</td>
+                    <td style="border:1px solid #333;padding:6px;">${c.status === "disposed" ? "निस्तारित" : "सक्रिय"}</td>
+                </tr>
+            `).join("");
+            const w = window.open("", "_blank");
+            if (!w) { alert("कृपया पॉपअप अनुमति दें या ब्राउज़र से Save as PDF करें।"); return; }
+            w.document.write(`<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><title>चैंबर डायरी Backup PDF</title>
+                <style>body{font-family:sans-serif;padding:16px;color:#000;}table{width:100%;border-collapse:collapse;font-size:12px;}th{background:#e2e8f0;}</style>
+                </head><body>
+                <h2>⚖️ चैंबर डायरी — संपूर्ण बैकअप (PDF)</h2>
+                <p>कुल रिकॉर्ड: ${master.length} | दिनांक: ${fmtDate(toLocalISO(new Date()))}</p>
+                <table><thead><tr><th>क्र.</th><th>कोर्ट</th><th>केस नं.</th><th>नाम बनाम</th><th>तारीख</th><th>लोकेशन</th><th>स्थिति</th></tr></thead><tbody>${rows}</tbody></table>
+                <script>window.onload=function(){window.print();};<\/script></body></html>`);
+            w.document.close();
         }
 
         function exportCSV() {
